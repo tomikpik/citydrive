@@ -309,7 +309,7 @@ def pack(x, y, pic):
 # Names on the map; their places are in world.c.
 PLACES = ['DOWNTOWN', 'THE HILLS', 'HARBOR', 'BEACHSIDE', 'LINKS KEY', 'HERON KEY']
 NAMES = ['PALMETTO', 'FLAMINGO', 'PELICAN', 'SUNNY CAB', 'GATOR', 'HURRICANE', 'RACCOON']
-VERSION = 'V2.7'
+VERSION = 'V2.7.1'
 
 
 def paint():

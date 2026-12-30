@@ -3,6 +3,10 @@
 *Working notes, kept as they were written while the game was made. Logs named `backups/...` and the earlier test programs
 CityDemo and M130Bench are not in this repository. For a readable tour see [HOW-IT-WORKS](HOW-IT-WORKS.md).*
 
+## 2.7.1: the music a little louder
+
+- 1.9 dB more than in 2.6 and 2.7, half of the way back to 2.5 (`LOUD` in `models/synth.py`). Peaks 111 of 127. Nothing else has changed.
+
 ## 2.7: from the street up to the map and down again
 
 Built and tested on the computer only.

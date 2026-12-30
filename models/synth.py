@@ -27,7 +27,7 @@ CHORUS = """C6:6 A5:2 G5:4 A5:4   B5:6 G5:2 D5:4 G5:4   C6:3 B5:3 A5:2 E5:8   G5
 SECTIONS = [('intro', 'Am F C G', None, 0, 0), ('groove', 'Am F C G', None, 1, 1),
             ('verse', 'Am F C G Am F Dm E', VERSE, 1, 1), ('chorus', 'F G Am C F G Am E', CHORUS, 2, 1)]
 ORDER = 'intro groove verse chorus groove verse chorus'.split()
-LOUD = 84                                                     # of 127; effects come on top
+LOUD = 104                                                    # of 127; effects come on top
 r = random.Random(1984)
 
 

@@ -98,10 +98,12 @@ def main():
         png(out / (name + '.png'), paint(scene, n), 3)
     png(out / 'light.png', grid([paint(*LIGHT, colour), paint(*LIGHT, light), paint(*LIGHT),
                                  paint(*SHADOW, colour), paint(*SHADOW, shade), paint(*SHADOW)], 3), 2)
+    png(out / 'flight.png', grid([paint('flight', n) for n in FLIGHT], 3), 2)
     png(out / 'cars.png', grid(cars(), 4, 0), 2)
 
 
 STILLS = [('menu', 'menu', 20), ('golden', 'beach', 4), ('night', 'turn', 85), ('map', 'map', 60)]
+FLIGHT = 148, 178, 181, 190, 206, 262                               # from the street to the map
 LIGHT, SHADOW = ('turn', 85), ('downtown', 65)
 if __name__ == '__main__':
     main()

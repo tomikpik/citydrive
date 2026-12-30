@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/tomikpik/citydrive/raw/main/packages/CityDrive-2.7.prc"><b>Download 2.7</b></a> ·
+  <a href="https://github.com/tomikpik/citydrive/raw/main/packages/CityDrive-2.7.1.prc"><b>Download 2.7.1</b></a> ·
   <a href="docs/media/citydrive.mp4">Trailer with music</a> ·
   <a href="docs/HOW-IT-WORKS.md">How it works</a> ·
   <a href="#how-to-build">Build</a> ·
@@ -51,7 +51,7 @@ The m130 was made for calendars and phone numbers. Its processor needs dozens of
 - **[Twice the clock.](docs/HOW-IT-WORKS.md#twice-the-clock)** The 33 MHz processor runs at 66 MHz, which is what makes about 24 pictures a second possible.
 - **[An emulator that predicts milliseconds.](docs/HOW-IT-WORKS.md#measuring-without-slowing-down)** Slow places from a real drive are drawn again on a computer, function by function.
 
-➡️ **[Read the full story: tricks, measurements and dead ends](docs/HOW-IT-WORKS.md)**
+➡️ **[Read the full story: tricks, numbers and design decisions](docs/HOW-IT-WORKS.md)**
 
 ## The numbers
 
@@ -123,10 +123,10 @@ Everything in `res/` is generated, and the results are part of the repository. Y
 
 You need a **Palm m130**. The game talks directly to its display chip, so it does not run on other models. Emulators have not been tried.
 
-Download **[CityDrive-2.7.prc](https://github.com/tomikpik/citydrive/raw/main/packages/CityDrive-2.7.prc)** (1.4 MB) from [`packages/`](packages), or build it yourself. Install it with any HotSync tool. With [pilot-link](https://github.com/jichu4n/pilot-link), start this and press the HotSync button:
+Download **[CityDrive-2.7.1.prc](https://github.com/tomikpik/citydrive/raw/main/packages/CityDrive-2.7.1.prc)** (1.4 MB) from [`packages/`](packages), or build it yourself. Install it with any HotSync tool. With [pilot-link](https://github.com/jichu4n/pilot-link), start this and press the HotSync button:
 
 ```sh
-pilot-xfer -p usb: -i packages/CityDrive-2.7.prc
+pilot-xfer -p usb: -i packages/CityDrive-2.7.1.prc
 ```
 
 > [!NOTE]

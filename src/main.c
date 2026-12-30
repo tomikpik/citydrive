@@ -13,7 +13,7 @@
 #include "world.h"
 #include "stickers.h"
 
-#define VERSION "2.7"
+#define VERSION "2.7.1"
 #define LIMIT 50000UL             /* us: the hard limit is 20 pictures a second */
 #define PLLCR 0xFFFFF200UL
 #ifndef REGISTER                  /* of the processor; tests/test_drive_main.c has its own */

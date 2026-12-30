@@ -1,7 +1,7 @@
 #include "ids.h"
 FORM ID MainForm AT (0 0 160 160) NOFRAME
 BEGIN
-    TITLE "CityDrive v2.7: options"
+    TITLE "CityDrive v2.7.1: options"
     CHECKBOX "Pictures per second" ID FpsBox AT (1 80 100 12)
     CHECKBOX "Camera moves" ID CameraBox AT (1 92 76 12)
     CHECKBOX "Soft shades" ID SoftBox AT (80 92 70 12)
@@ -13,7 +13,7 @@ BEGIN
 END
 /* Bump together with the TITLE above and VERSION in main.c, DB_VERSION in app.mk,
  * VERSION in models/menu.py. */
-VERSION ID 1 "2.7"
+VERSION ID 1 "2.7.1"
 APPLICATIONICONNAME ID 1000 "CityDrive"
 /* Made by icon.py: black and white, then 256 colours. */
 ICONFAMILY "icon1.bmp" "" "" "icon8.bmp" TRANSPARENT 255 0 255
