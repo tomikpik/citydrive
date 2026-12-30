@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """The music of the trailer: bars of the game's own piece (res/wave0.bin ... as the Palm plays them, 8096 samples a second).
-music.py OUT.wav, started in the folder of the game. The chorus begins with the neon, bar 10."""
+music.py OUT.wav, started in the folder of the game. The drums begin with the car, bar 3, the chorus with the neon, bar 12."""
 import struct
 import sys
 import wave
 
 RATE = 8096
 order = open('res/order.bin', 'rb').read()
-BARS = [2, 3, 4, 5, 6, 7, 12, 13, 14, 15, 16, 17, 18, 19]           # places in the song: intro 0, groove 4, verse 8, chorus 16
+BARS = [0, 1, 3, 4, 5, 6, 7, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]       # places in the song: intro 0, groove 4, verse 8, chorus 16
 data = b''.join(open('res/wave%d.bin' % order[b], 'rb').read() for b in BARS)
 x = [(v - 128) / 128 for v in data]
 n = len(x)

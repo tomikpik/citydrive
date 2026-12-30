@@ -5,16 +5,16 @@
 
 #define SUN_H 12
 static const CityU8 half[SUN_H]={4,7,8,9,10,11,11,12,12,13,13,13};
-void Sky(CityU16 angle, CityI16 band)
+/* Down to the horizon, without the uppermost of the stripes. */
+void SkyStripes(CityU16 skip)
 {
-    static const CityU8 light[3]={34,37,39},blue[3]={41,43,46};
-    static const CityU8 hill[16]={2,2,1,2,3,3,2,2,1,1,8,11,6,9,2,2}; CityU16 i,first,at,n; CityI16 x,l;
+    static const CityU8 light[3]={34,37,39},blue[3]={41,43,46}; CityU16 i; CityI16 y=0;
     if(soft) {                                /* eight stripes, in which every row has its own share of two colours */
-        for(i=0;i<8;i++) {
+        for(i=skip;i<8;i++,y=(CityI16)(y+8)) {
             const CityU16 *row=heaven[mood][i].row;
             if(streetMany) row=ManySky(i); else { tint[COLORS].fore=tint[heaven[mood][i].from].fore; tint[COLORS].back=tint[heaven[mood][i].to].fore; }
             Pattern(row);
-            NewColor(COLORS); Rect(0,(CityI16)(i<<3),CITY_WIDTH,i<7 ? (CityI16)((i<<3)+8) : HORIZON);
+            NewColor(COLORS); Rect(0,y,CITY_WIDTH,i<7 ? (CityI16)(y+8) : HORIZON);
         }
         Put(GE10,CHECKER); Put(GE11,CHECKER);
     } else {                                  /* rows of both colours side by side */
@@ -22,6 +22,11 @@ void Sky(CityU16 angle, CityI16 band)
         for(i=0;i<3;i++) Rect(0,light[i],CITY_WIDTH,(CityI16)(light[i]+1));
         Color(SKY); for(i=0;i<3;i++) Rect(0,blue[i],CITY_WIDTH,(CityI16)(blue[i]+1));
     }
+}
+void Sky(CityU16 angle, CityI16 band)
+{
+    static const CityU8 hill[16]={2,2,1,2,3,3,2,2,1,1,8,11,6,9,2,2}; CityU16 i,first,at,n; CityI16 x,l;
+    SkyStripes(0);
     Color(MIX_FAR); Area(0,HORIZON,CITY_WIDTH,(CityI16)(HORIZON+band)); Color(ROAD); Rect(0,(CityI16)(HORIZON+band),CITY_WIDTH,CITY_HEIGHT);
     at=(CityU16)((angle&1023)*3U>>2); first=(CityU16)(at>>4); x=(CityI16)-(CityI16)(at&15);      /* 768 columns around */
     for(i=0;i<13;i++) {

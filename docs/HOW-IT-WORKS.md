@@ -41,7 +41,7 @@ Most of the gain was then spent on looks. These are averages from real drives at
 | 2.4 | 24.1 | headlights, real shadows, heavy bumps |
 | 2.5 | 23.9 | 32 colours, music |
 
-The goal is to stay above 20. Most places do, a jam downtown does not: the slowest drive had 17.6. Version 2.6 has not been measured yet.
+The goal is to stay above 20. Most places do, a jam downtown does not: the slowest drive had 17.6. Versions 2.6 and 2.7 have not been measured yet.
 
 ## 3D from rectangles
 

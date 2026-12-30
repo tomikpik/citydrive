@@ -101,7 +101,7 @@ def main():
     png(out / 'cars.png', grid(cars(), 4, 0), 2)
 
 
-STILLS = [('menu', 'menu', 20), ('golden', 'beach', 65), ('night', 'turn', 85), ('map', 'map', 60)]
+STILLS = [('menu', 'menu', 20), ('golden', 'beach', 4), ('night', 'turn', 85), ('map', 'map', 60)]
 LIGHT, SHADOW = ('turn', 85), ('downtown', 65)
 if __name__ == '__main__':
     main()

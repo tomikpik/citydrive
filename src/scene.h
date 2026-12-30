@@ -77,6 +77,7 @@ void Slope(const Edge *const *c, const CityI16 *h, CityU8 n, CityU16 color);
 void Sprite(CityU16 kind, CityU16 sx, CityU16 sy, CityI16 x, CityI16 y, CityI16 w, CityI16 h);
 /* ---- auto.c ---- */
 void Sky(CityU16 angle, CityI16 band);         /* band: rows of haze below the horizon */
+void SkyStripes(CityU16 skip);
 void RoughInit(void);
 void Rough(CityI32 view, CityI32 path, CityI16 back, CityU32 how);        /* GE_COPY or GE_XOR */
 /* The shadow of a car at a place in view space; sine and cosine of its direction from the camera. */

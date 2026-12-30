@@ -42,7 +42,7 @@ void EvtGetEvent(EventType *e, Int32 wait)
     }
     if(wait<0) assert(step->at<shown+100000U);
 }
-void EvtResetAutoOffTimer(void) {} void EvtFlushKeyQueue(void) {}
+void EvtResetAutoOffTimer(void) {} void EvtFlushKeyQueue(void) {} void EvtFlushPenQueue(void) {}
 UInt32 KeyCurrentState(void) { return held; }
 UInt32 KeySetMask(UInt32 m) { UInt32 o=maskNow; maskNow=m; return o; }
 Boolean SysHandleEvent(EventType *e) { if(e->eType==keyDownEvent) { handled++; if(e->data.keyDown.chr==0x20E) stop=true; return true; } return false; }
@@ -127,6 +127,9 @@ static unsigned flat;
 static void Charted(void) { assert(opens==3 && Of(GLASS)>2500 && Of(ROAD)>1500 && logs==2); flat=Of(GLASS2); memcpy(keep,vram,25600); }
 static void Tilted(void) { assert(opens==3 && Differ(vram,keep,0,160)>5000); memcpy(keep,vram,25600); (void)flat; }
 static void InMenu(void) { assert(opens==3 && Of(GLASS)<2500 && Differ(vram,keep,0,160)>10000); }
+static int walker;
+static void Aloft(void) { assert(opens==3 && logs==2 && car.foot && Of(ROAD)>1500 && Differ(vram,keep,0,160)>5000); atZ=car.z; atX=car.x; walker=car.clock; memcpy(keep,vram,25600); }
+static void Landed(void) { assert(opens==3 && logs==2 && car.foot && car.z==atZ && car.x==atX && car.clock!=walker && Differ(vram,keep,0,160)>10000 && (strstr(sign[1],"foot") || strstr(sign[1],"get in"))); }
 static const Step story[]={
     {30,CHECK,0,0,Fresh},{31,TAP,150,100,0},{32,EVENT,penUpEvent,0,0},{75,CHECK,0,0,Second},{76,KEYS,keyBitHard3,0,0},{80,KEYS,0,0,0},{84,KEYS,keyBitHard3,0,0},{120,KEYS,0,0,0},{121,CHECK,0,0,Last},
     {122,TAP,30,148,0},{126,TAP,145,148,0},{130,TAP,56,148,0},{136,CHECK,0,0,Few},{138,TAP,56,148,0},{144,CHECK,0,0,Many},{150,CHECK,0,0,Night},{151,KEYS,keyBitHard1,0,0},{400,CHECK,0,0,Moving},{401,KEYS,0,0,0},{404,TAP,80,80,0},{450,CHECK,0,0,Paused},
@@ -134,7 +137,7 @@ static const Step story[]={
     {610,CHECK,0,0,OnForm},{611,CONTROL,1002,-1,0},{615,CHECK,0,0,Started},{616,CONTROL,1004,0,0},{617,CONTROL,1001,-1,0},{640,CHECK,0,0,Quiet_},{641,TAP,145,125,0},{642,EVENT,penUpEvent,0,0},{660,CHECK,0,0,Charted},{661,TAP,150,148,0},
     {663,EVENT,penUpEvent,0,0},{700,CHECK,0,0,Tilted},{701,TAP,125,148,0},{703,EVENT,penUpEvent,0,0},{704,TAP,70,60,0},{706,EVENT,penMoveEvent,0,0},{708,EVENT,penUpEvent,0,0},{730,CHECK,0,0,Tilted},{731,KEYS,keyBitHard4,0,0},{738,KEYS,keyBitPageDown,0,0},
     {790,KEYS,0,0,0},{792,CHECK,0,0,Charted},{793,TAP,12,148,0},{800,CHECK,0,0,InMenu},{801,KEYS,keyBitPageUp,0,0},{820,KEYS,0,0,0},
-    {824,KEYS,keyBitPageUp,0,0},{828,KEYS,0,0,0},{920,CHECK,0,0,Foot},{924,EVENT,keyDownEvent,0x20E,0},{0xFFFFFFFFU,CHECK,0,0,0} };
+    {824,KEYS,keyBitPageUp,0,0},{828,KEYS,0,0,0},{920,CHECK,0,0,Foot},{924,TAP,150,150,0},{930,EVENT,penUpEvent,0,0},{1020,CHECK,0,0,Aloft},{1021,TAP,12,148,0},{1024,EVENT,penUpEvent,0,0},{1120,CHECK,0,0,Landed},{1124,EVENT,keyDownEvent,0x20E,0},{0xFFFFFFFFU,CHECK,0,0,0} };
 static int wantMood;
 static void Kept(void) { assert(car.type==CAR_GARBAGE && set.mood==STREET_NIGHT && !set.fps); }
 static const Step second[]={ {20,CHECK,0,0,Kept},{24,EVENT,appStopEvent,0,0},{0xFFFFFFFFU,CHECK,0,0,0} };

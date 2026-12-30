@@ -13,13 +13,14 @@
 typedef unsigned char Byte;
 typedef struct { double r,g,b; } Rgb;
 static Byte pal[2][64][3],*scene[16],out[H][W][3]; static long length[16];
-static Byte screen[160][160][3]; static unsigned keys;
+static Byte screen[160][160][3];
 /* ---- when what ---- */
-enum { MENU, BRIDGE, BEACH, TOWNS, SWAP, MAP, DUSK, NEON, TURN, LAST, LOGO, SCENES };
-static const char *const name[SCENES]={"menu","bridge","beach","downtown","swap","map","dusk","neon","turn","last","logo"};
+enum { MENU, BEACH, BRIDGE, FLY, DUSK, NEON, TURN, PICKUP, LAST, LOGO, SCENES };
+static const char *const name[SCENES]={"menu","beach","bridge","flight","dusk","neon","turn","pickup","last","logo"};
 static const struct { int scene,bars,from; const char *word,*word2; int second; } cut[]={
-    {MENU,2,0,0,0,0}, {BRIDGE,2,0,"GOLDEN HOUR",0,0}, {BEACH,1,0,"BEACHSIDE",0,0}, {TOWNS,1,0,"DOWNTOWN",0,0}, {SWAP,2,0,"SEE A BETTER CAR?","TAKE IT.",72},
-    {MAP,1,0,"THE WHOLE TOWN IN 3D",0,0}, {DUSK,1,0,"THE SUN GOES DOWN...",0,0}, {NEON,1,0,"...THE NEON COMES ON",0,0}, {TURN,1,0,0,0,0}, {LAST,2,0,0,0,0} };
+    {MENU,2,0,0,0,0}, {BEACH,1,120,"NICE CAR.",0,0}, {BEACH,3,240,"LET'S BORROW IT.","ROUND THE BLOCK",110},      /* one picture without a cut: the drums begin with the car */
+    {BRIDGE,1,0,"GOLDEN HOUR",0,0}, {FLY,2,0,"DOWNTOWN","THE WHOLE TOWN IN 3D...",146}, {FLY,2,240,"","...AND BACK DOWN",73}, {DUSK,1,0,"THE SUN GOES DOWN...",0,0},
+    {NEON,1,0,"...THE NEON COMES ON",0,0}, {TURN,1,0,"ANY CAR YOU SEE...",0,0}, {PICKUP,1,0,"...IS YOURS",0,0}, {LAST,2,0,0,0,0} };
 #define CUTS ((int)(sizeof cut/sizeof *cut))
 /* ---- letters ---- 5 x 7, a byte for a column, from the space to Z */
 static const Byte font[59][5]={ {0,0,0,0,0},{0,0,0x5F,0,0},{0,7,0,7,0},{0x14,0x7F,0x14,0x7F,0x14},{0x24,0x2A,0x7F,0x2A,0x12},{0x23,0x13,8,0x64,0x62},{0x36,0x49,0x56,0x20,0x50},{0,8,7,3,0},{0,0x1C,0x22,0x41,0},{0,0x41,0x22,0x1C,0},
@@ -53,6 +54,7 @@ static void Words(Plot put, const char *s, int n, int x, int y, int size, const 
     }
 }
 static const Byte cream[3]={255,238,204},peach[3]={255,186,138},pink[3]={255,60,120},cyan[3]={98,214,226},white[3]={255,255,255};
+static const int bayer[4][4]={{0,8,2,10},{12,4,14,6},{3,11,1,9},{15,7,13,5}};
 /* ---- the Palm ---- millimetres; its display is 52 x 52, its middle at 0, 0 */
 #define MM (160*DOT/52.)
 #define BODY_W 77.
@@ -71,7 +73,7 @@ static int Picture(int k, double x, double y)           /* on the buttons: calen
     static const char *const p[4][7]={ {"#######","#.....#","#######","#.#.#.#","#######","#.#.#.#","#######"},{".#####.","#######","##...##","..###..",".#####.",".##.##.",".#####."},{"#.#####",".......","#.#####",".......","#.#####",".......","#.#####"},{"#####..","#...##.","#.#..##","#..#..#","#...#.#","#.....#","#######"} };
     int i=(int)floor(x/.72+3.5),j=(int)floor(y/.72+3.5); return i>=0 && j>=0 && i<7 && j<7 && p[k][j][i]=='#';
 }
-static Rgb Device(double x, double y, unsigned down, double *solid)
+static Rgb Device(double x, double y, double *solid)
 {
     double d=Round(x,y,0,(TOP+BASE)/2,BODY_W,BASE-TOP,10),e,t=(y-TOP)/(BASE-TOP); Rgb c; int k;
     *solid=d<0; if(d>=0) return Of(0,0,0);
@@ -86,12 +88,11 @@ static Rgb Device(double x, double y, unsigned down, double *solid)
         }
     }
     for(k=0;k<4;k++) {
-        double u=x-button[k],v=y-BUTTONS,r=sqrt(u*u+v*v); int lit=(down>>k)&1; Rgb glow=k<2 ? Of(255,70,130) : Of(90,214,230);
-        if(r<5.4) { c=r>4.8 ? Of(26,24,38) : lit ? glow : r>4.1 ? (v<0 ? Of(196,198,212) : Of(116,116,138)) : Of(158,160,178); if(r<4.1 && Picture(k,u,v)) c=lit ? Of(255,255,255) : Of(64,62,84); }
-        else if(lit && r<9 && d<-2) c=Mix(glow,c,floor((r-5.4)/3.6*4)/4*.75+.25);
+        double u=x-button[k],v=y-BUTTONS,r=sqrt(u*u+v*v); 
+        if(r<5.4) { c=r>4.8 ? Of(98,100,122) : Of(17,15,27); if(r<4.1 && Picture(k,u,v)) c=Of(138,140,160); }
     }
-    e=Round(x,y,0,BUTTONS,9.5,15,4.7); if(e<0) { int lit=(down>>4)&1; c=e>-.7 ? Of(26,24,38) : lit && y<BUTTONS ? Of(255,226,130) : e>-1.5 ? (y<BUTTONS ? Of(196,198,212) : Of(116,116,138)) : Of(158,160,178);
-        if(fabs(y-BUTTONS)<.35) c=Of(88,88,108); { double v=fabs(y-BUTTONS)-2.6; if(v>0 && v<2 && fabs(x)<2-v) c=Of(64,62,84); } }
+    e=Round(x,y,0,BUTTONS,9.5,15,4.7); if(e<0) { c=e>-.7 ? Of(98,100,122) : Of(17,15,27);
+        if(fabs(y-BUTTONS)<.35) c=Of(98,100,122); { double v=fabs(y-BUTTONS)-2.6; if(v>0 && v<2 && fabs(x)<2-v) c=Of(138,140,160); } }
     { double u=x-24,v=y+33.2; if(fabs(v)<1.1 && fabs(u)<4.5) c=Of(150,152,170); }        /* power */
     return c;
 }
@@ -103,13 +104,12 @@ static void Cast(void)
     int x,y,i,j; body[0]=malloc((size_t)TX*TY*4);
     for(y=0;y<TY;y++) for(x=0;x<TX;x++) {
         double a=0,s; Rgb c=Of(0,0,0); Byte *p=body[0]+((size_t)y*TX+x)*4;
-        for(j=0;j<3;j++) for(i=0;i<3;i++) { Rgb q=Device((x-4+(i+.5)/3)/MM-BODY_W/2,(y-4+(j+.5)/3)/MM+TOP,0,&s); if(s) { c.r+=q.r; c.g+=q.g; c.b+=q.b; a++; } }
+        for(j=0;j<3;j++) for(i=0;i<3;i++) { Rgb q=Device((x-4+(i+.5)/3)/MM-BODY_W/2,(y-4+(j+.5)/3)/MM+TOP,&s); if(s) { c.r+=q.r; c.g+=q.g; c.b+=q.b; a++; } }
         if(a) { p[0]=(Byte)(c.r/a); p[1]=(Byte)(c.g/a); p[2]=(Byte)(c.b/a); } else p[0]=p[1]=p[2]=0;
         p[3]=(Byte)(a*255/9);
     }
 }
 /* ---- behind it ---- an evening of 1986, in the pixels of the Palm */
-static const int bayer[4][4]={{0,8,2,10},{12,4,14,6},{3,11,1,9},{15,7,13,5}};
 static void Evening(double t)
 {
     static const Byte sky[9][3]={{18,12,40},{26,15,54},{38,19,70},{56,24,86},{82,31,100},{118,42,112},{160,56,118},{206,78,120},{246,118,120}}; int x,y; const int hz=112;
@@ -130,7 +130,7 @@ static double Ease(double t) { t=t<0 ? 0 : t>1 ? 1 : t; return t*t*(3-2*t); }
 static void Screen(int which, long k)
 {
     int x,y; const Byte *p; long two=which==DUSK ? 2 : 1; if(k*two+two>length[which]) k=length[which]/two-1;
-    p=scene[which]+k*two*SHOT; keys=p[1];
+    p=scene[which]+k*two*SHOT;
     for(y=0;y<160;y++) for(x=0;x<160;x++) {
         const Byte *q=p; if(which==DUSK) { double at=(k-26)/62.; if((bayer[y&3][x&3]+.5)/16*.45+y/160.*.55<at) q=p+SHOT; }        /* night falls from above */
         memcpy(screen[y][x],pal[q[0]][q[4+y*160+x]&63],3);
@@ -138,19 +138,17 @@ static void Screen(int which, long k)
 }
 static void Place(double zoom)    /* 0: the whole Palm on the left, 1: its display fills the picture */
 {
-    const double f=.46*pow(1/.46,zoom),cx=338+(W/2-338)*zoom,cy=H/2-23*MM*.46*(1-zoom); int x,y,i,j,n=zoom<1 ? 3 : 1,k; unsigned down=(keys&1)|(keys&2)|(keys&4)|(keys&8)|(keys&16);
+    const double f=.46*pow(1/.46,zoom),cx=338+(W/2-338)*zoom,cy=H/2-23*MM*.46*(1-zoom); int x,y,i,j,n=zoom<1 ? 3 : 1;
     for(y=0;y<H;y++) for(x=0;x<W;x++) {
         double r=0,g=0,b=0,a=0; Byte *o=out[y][x];
         for(j=0;j<n;j++) for(i=0;i<n;i++) {
             double u=(x+(i+.5)/n-cx)/f,v=(y+(j+.5)/n-cy)/f; int sx=(int)floor(u/DOT+80),sy=(int)floor(v/DOT+80); const Byte *p;
             if(sx>=0 && sy>=0 && sx<160 && sy<160) { p=screen[sy][sx]; r+=p[0]; g+=p[1]; b+=p[2]; a++; continue; }
             { int tx=(int)floor(u+BODY_W/2*MM)+4,ty=(int)floor(v-TOP*MM)+4; if(tx<0 || ty<0 || tx>=TX || ty>=TY) continue;
-              if(down && v>(BUTTONS-10)*MM && v<(BUTTONS+10)*MM) { double s; Rgb q=Device(u/MM,v/MM,down,&s); if(s) { r+=q.r; g+=q.g; b+=q.b; a++; } continue; }
               p=body[0]+((size_t)ty*TX+tx)*4; if(p[3]) { double s=p[3]/255.; r+=p[0]*s; g+=p[1]*s; b+=p[2]*s; a+=s; } }
         }
         if(a>0) { double s=1-a/(n*n); o[0]=(Byte)(r/(n*n)+o[0]*s+.5); o[1]=(Byte)(g/(n*n)+o[1]*s+.5); o[2]=(Byte)(b/(n*n)+o[2]*s+.5); }
     }
-    (void)k;
 }
 static int Typed(const char *s, long t) { long n=(long)strlen(s); return (int)(t<0 ? 0 : t<n ? t : n); }
 static void Middle(const char *s, int y, int size, long t, const Byte *a, const Byte *b, const Byte *c) { int n=Typed(s,t); if(n) Words(OnFilm,s,n,177-Wide(s,(int)strlen(s))*size/2,y,size,a,b,c); }
@@ -170,7 +168,7 @@ static void Film(long t)
     if(zoom<1) Evening(t/50.);
     if(t<BAR-34) {
         Middle("A 3D CITY",14,2,t-6,cream,peach,pink); Middle("ON A 2002",34,2,t-16,cream,peach,pink); Middle("PALM",54,2,t-26,cyan,white,pink);
-        Middle("68K CPU, NO FPU",130,1,t-34,cream,cream,pink); Middle("160 X 160 PIXELS",144,1,t-42,cream,cream,pink);
+        Middle("68K CPU, 66 MHZ",130,1,t-34,cream,cream,pink); Middle("NO FPU, NO 3D CHIP",144,1,t-42,cream,cream,pink);
     }
     if(t>=all-2*BAR+76) {
         long u=t-(all-2*BAR+76); int x,y; const Byte *p=scene[LOGO]+4; int drop=(int)(40*pow(.8,u/2.))*-1;

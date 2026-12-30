@@ -3,6 +3,17 @@
 *Working notes, kept as they were written while the game was made. Logs named `backups/...` and the earlier test programs
 CityDemo and M130Bench are not in this repository. For a readable tour see [HOW-IT-WORKS](HOW-IT-WORKS.md).*
 
+## 2.7: from the street up to the map and down again
+
+Built and tested on the computer only.
+
+- **A button with a map** in the lower right corner of the street view. A tap: the camera goes back from the player, turns to the north, rises over the houses and ends in the tilted map (2 s). There everything works as in the map of the menu.
+  The arrow flies the same way back, from wherever the map is. The town stands still meanwhile, the music goes on.
+- `FlightDraw` (`world.c`): for the first 0.6 s the street view, its camera further and further behind the player; then the map view, which begins with the same direction and size at nearly the height of the eyes. For that the map view got the sky,
+  ground up to the lower edge of the picture (`Floor`), and the player as a small car or walker (`Rider`). On hills the camera flies higher.
+- Model: 43 ms a picture on average for 24 pictures of flights, the slowest 83; about 40 to 50 pictures for a flight. Driving costs only the button: a sticker of 19 x 17 pixels a picture.
+- Tests: 1500 pictures of flights from random places (every pixel drawn, the end is the map itself), 24 of them on the compiled code, one flight in the run through the whole program.
+
 ## 2.6: cars with more shades, music that goes on
 
 Built and tested on the computer only. What playing 2.5 showed: 32 colours are better than 16, but the cars look the same; the music stops at every bump, crackles now and then, and could be a little softer.

@@ -684,7 +684,9 @@ script = [(None, 0)] * 2 + [((PEN, 151, 100), 0), ((PEN_UP, 151, 100), 0)] + [(N
 # the map: tilt it, pull it, come closer, move and tilt it with the buttons, back
 script += [((PEN, 145, 125), 0), ((PEN_UP, 145, 125), 0), (None, 0), ((PEN, 150, 148), 0), ((PEN_UP, 150, 148), 0), (None, 0), (None, 0), ((PEN, 80, 60), 0), ((PEN_MOVE, 70, 66), 0), ((PEN_MOVE, 40, 90), 0), (None, 0)]
 script += [((PEN_UP, 40, 90), 0), ((PEN, 125, 148), 0), ((PEN_UP, 125, 148), 0), (None, 0), (None, RIGHT), (None, GAS), (None, DOWN), (None, 0), ((PEN, 12, 148), 0), ((PEN_UP, 12, 148), 0)]
-script += [((PEN, 95, 148), 0), ((PEN_UP, 95, 148), 0)] + [(None, GAS)] * 4 + [(None, GAS | RIGHT)] * 2 + [(None, PHONE)] * 5 + [(None, 0), (None, UP), (None, 0), (None, GAS), (None, GAS | LEFT), (None, 0), (None, UP), (None, 0), (None, GAS)]
+# from the street up to the map, a look around, and down again
+FLY = [((PEN, 150, 150), 0), ((PEN_UP, 150, 150), 0), (None, RIGHT), (None, 0), ((PEN, 12, 148), 0), ((PEN_UP, 12, 148), 0)]
+script += [((PEN, 95, 148), 0), ((PEN_UP, 95, 148), 0)] + [(None, GAS)] * 4 + [(None, GAS | RIGHT)] * 2 + [(None, PHONE)] * 5 + FLY + [(None, 0), (None, UP), (None, 0), (None, GAS), (None, GAS | LEFT), (None, 0), (None, UP), (None, 0), (None, GAS)]
 script += [((PEN, 80, 60), 0), (None, 0), ((PEN, 150, 6), 0)]
 script += [((UPDATE,), 0), ((CONTROL, 1002), 0), ((CONTROL, 1001), 0)]
 script += [(None, 0), (None, GAS), (None, GAS), (None, GAS), ((LEAVE,), 0)]
@@ -744,7 +746,7 @@ CALLS = {
     0xA049: lambda s: (s.w(), s.l())[1], 0xA04A: lambda s: 0, 0xA04F: lambda s: len(databases[s.l()][3]), 0xA055: record_new, 0xA05D: record_size,
     0xA05B: record, 0xA05C: record, 0xA05E: lambda s: 0, 0xA0A9: lambda s: 0, 0xA1BF: lambda s: 0,
     0xA0C5: copy, 0xA0C7: lambda s: len(s.s()), 0xA0F5: lambda s: 0xE1000000, 0xA0F7: lambda s: 5000 + steps // 60000, 0xA0FC: date,
-    0xA11D: event, 0xA12C: lambda s: 0, 0xA130: lambda s: 0, 0xA164: lambda s: 0, 0xA16B: lambda s: 5 * (s.l(), s.w())[1],
+    0xA11D: event, 0xA12C: lambda s: 0, 0xA125: lambda s: 0, 0xA130: lambda s: 0, 0xA164: lambda s: 0, 0xA16B: lambda s: 5 * (s.l(), s.w())[1],
     0xA16F: lambda s: FORM, 0xA171: lambda s: 0, 0xA173: lambda s: FORM, 0xA174: lambda s: 0, 0xA180: lambda s: (s.l(), s.w())[1] - 1000,
     0xA188: lambda s: controls.get((s.l(), s.w())[1], 0), 0xA189: control, 0xA19F: set_handler, 0xA1A0: dispatch, 0xA1A1: lambda s: 0,
     0xA1C4: rectangle, 0xA1F8: lambda s: (windows.pop(s.l()), 0)[1] if s.a and mem.r32(s.a) in windows and heap.pop(mem.r32(s.a)) else fail('WinDeleteWindow'),

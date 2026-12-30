@@ -28,7 +28,7 @@ typedef Boolean FormEventHandlerType(EventType *);
 enum { stdFont, boldFont }; enum { prefGameSoundVolume=3 }; enum { sndCmdFrqOn=1, sndCmdQuiet }; 
 #define sndMaxAmp 64
 typedef struct { int cmd; UInt32 param1; UInt16 param2,param3; } SndCommandType;
-UInt32 TimGetTicks(void); UInt16 SysTicksPerSecond(void); void EvtGetEvent(EventType *,Int32); void EvtResetAutoOffTimer(void); void EvtFlushKeyQueue(void);
+UInt32 TimGetTicks(void); UInt16 SysTicksPerSecond(void); void EvtGetEvent(EventType *,Int32); void EvtResetAutoOffTimer(void); void EvtFlushKeyQueue(void); void EvtFlushPenQueue(void);
 UInt32 KeyCurrentState(void); UInt32 KeySetMask(UInt32); Boolean SysHandleEvent(EventType *); Boolean MenuHandleEvent(void *,EventType *,UInt16 *);
 MemHandle DmGetResource(UInt32,DmResID); void DmReleaseResource(MemHandle); void *MemHandleLock(MemHandle); void MemHandleUnlock(MemHandle); void *MemPtrNew(UInt32); void MemPtrFree(void *);
 Int16 PrefGetAppPreferences(UInt32,UInt16,void *,UInt16 *,Boolean); void PrefSetAppPreferences(UInt32,UInt16,Int16,const void *,UInt16,Boolean); UInt32 PrefGetPreference(int);

@@ -11,8 +11,9 @@
 #include "watch.h"
 #include "title.h"
 #include "world.h"
+#include "stickers.h"
 
-#define VERSION "2.6"
+#define VERSION "2.7"
 #define LIMIT 50000UL             /* us: the hard limit is 20 pictures a second */
 #define PLLCR 0xFFFFF200UL
 #ifndef REGISTER                  /* of the processor; tests/test_drive_main.c has its own */
@@ -56,7 +57,8 @@ static void Phase(CityU16 what) FRONT;
 static void Watched(UInt32 number, UInt32 scene, UInt16 made, Boolean probed) FRONT;
 static void Drive(EventType *e, UInt16 flags, UInt16 made) FRONT;
 static UInt16 Menu(EventType *e) FRONT;
-static Boolean Chart(EventType *e) FRONT;
+static Boolean Chart(EventType *e, Boolean street) FRONT;
+static void Flight(const World *map, Boolean back) FRONT;
 static UInt16 Late(UInt32 *last) FRONT;
 static Boolean Play(EventType *e) FRONT;
 static void Restore(void) FRONT;
@@ -252,12 +254,22 @@ static void Watched(UInt32 number, UInt32 scene, UInt16 made, Boolean probed)
  * with that event in *e. */
 static void Blip(UInt16 hertz) { if(soundOn) Bang(CLICK); else if(set.sound && volume) { Tone(hertz,25,volume); toneAt=(UInt16)(TimGetTicks()+5); } else if(tone) Quiet(); }
 static UInt16 Late(UInt32 *last) { UInt32 now=TimGetTicks(); UInt16 n=(UInt16)(now-*last>25 ? 25 : now-*last); *last=now; return n; }
-/* The map of the town, till its button or, with false, till Palm OS wants something. */
+/* The map of the town, till its button or, with false, till Palm OS wants something. street: the camera flies there from
+ * behind the player, and back at the end. */
 static UInt32 chartPictures,chartTicks,chartWorst;
-static Boolean Chart(EventType *e)
+static void Flight(const World *map, Boolean back)
+{
+    UInt32 last=TimGetTicks(); UInt16 t=0;
+    for(;;) {
+        MQBegin(GfxDraw()); FlightDraw(&car,map,(CityU16)(back ? FLIGHT-t : t),palette); GfxJoin(); MQEnd(); Beat(); GfxNext(); GfxFlip();
+        if(mqFailed || t>=FLIGHT) return;
+        t+=Late(&last); if(t>FLIGHT) t=FLIGHT;
+    }
+}
+static Boolean Chart(EventType *e, Boolean street)
 {
     static World world; UInt16 n,k,what,pressed=WORLD_NONE,ticks; UInt32 last=TimGetTicks(),t; Int16 x=0,y=0,lean; Boolean drag=false; UInt8 *next;
-    WorldStart(&world);
+    WorldStart(&world); if(street) { WorldOver(&world,&car); Flight(&world,false); last=TimGetTicks(); }
     for(;;) {
         what=WORLD_NONE; EvtResetAutoOffTimer();
         for(n=0;n<24;n++) {                   /* the pen is quicker than the pictures: all its events at once */
@@ -272,7 +284,7 @@ static Boolean Chart(EventType *e)
             if(what) break;
         }
         e->eType=nilEvent; if(what) Blip(what==WORLD_LESS ? 523 : 659);
-        if(what==WORLD_BACK) return true;
+        if(what==WORLD_BACK) { if(street) Flight(&world,true); return true; }
         WorldPress(&world,what,&car); k=(UInt16)KeyCurrentState(); lean=(Int16)(((k&keyBitPageUp)!=0)-((k&keyBitPageDown)!=0));
         ticks=Late(&last); WorldMove(&world,(UInt16)((Keys()&(KEY_LEFT|KEY_RIGHT|KEY_GAS))|(k&keyBitHard2 ? KEY_BRAKE : 0)),lean,ticks);
         t=TimerNow(); MQBegin(GfxDraw()); WorldDraw(&world,palette); GfxJoin(); MQEnd(); t=TimerNow()-t; if(t>chartWorst) chartWorst=t;
@@ -301,7 +313,7 @@ static UInt16 Menu(EventType *e)
         if(what==TITLE_NEXT || what==TITLE_PREVIOUS) {
             t.type=(UInt16)((t.type+(what==TITLE_NEXT ? 1 : CAR_TYPES-1))%CAR_TYPES); t.slide=(Int16)(what==TITLE_NEXT ? 120 : -120); t.pressed=what; CarChoose(&car,t.type); Blip(what==TITLE_NEXT ? 660 : 587);
         } else if(what==TITLE_SOUND) { set.sound=!set.sound; Music(); Blip(880); }
-        else if(what==TITLE_MAP) { Blip(784); if(!Chart(e)) { if(!mqFailed && e->eType==penDownEvent) e->eType=nilEvent; what=TITLE_NONE; break; } last=TimGetTicks(); held=Keys(); t.pressed=TITLE_NONE; }
+        else if(what==TITLE_MAP) { Blip(784); if(!Chart(e,false)) { if(!mqFailed && e->eType==penDownEvent) e->eType=nilEvent; what=TITLE_NONE; break; } last=TimGetTicks(); held=Keys(); t.pressed=TITLE_NONE; }
         else if(what>=TITLE_LIGHT) { set.mood=(UInt8)(what-TITLE_LIGHT); StreetMood(set.mood); Colors(); Blip((UInt16)(440+set.mood*110)); }
         t.mood=set.mood; t.sound=set.sound;
         now=TimGetTicks(); keys=(UInt16)(now-last>25 ? 25 : now-last); last=now;
@@ -331,7 +343,14 @@ static void Drive(EventType *e, UInt16 flags, UInt16 made)
     for(;;) {
         /* Every fourth picture is often enough for the pen; the buttons are read below. */
         if(all&3) e->eType=nilEvent; else EvtGetEvent(e,0);
-        if(e->eType==penDownEvent) { if(e->screenY<CITY_HEIGHT) e->eType=nilEvent; break; }
+        if(e->eType==penDownEvent) {
+            if(e->screenY<CITY_HEIGHT && e->screenX>=CITY_WIDTH-30 && e->screenY>=CITY_HEIGHT-30) {        /* up to the map and down again */
+                Blip(784); now=TimGetTicks(); if(!Chart(e,true)) break;
+                last=second=quarter=TimGetTicks(); first+=last-now; frames=0; EvtFlushPenQueue(); e->eType=nilEvent; continue;
+            }
+            if(e->screenY<CITY_HEIGHT) e->eType=nilEvent;
+            break;
+        }
         if(e->eType==keyDownEvent && ((e->data.keyDown.chr>=vchrHard1 && e->data.keyDown.chr<=vchrHard4) ||
            e->data.keyDown.chr==vchrPageUp || e->data.keyDown.chr==vchrPageDown)) continue;
         if(e->eType!=nilEvent && e->eType!=penUpEvent && e->eType!=penMoveEvent && e->eType!=winEnterEvent &&
@@ -363,7 +382,7 @@ static void Drive(EventType *e, UInt16 flags, UInt16 made)
         Spent(T_MOVE); MQEnd(); Spent(T_JOIN);
         t=mark-t; if(t>worst) worst=t;
         if(TimerMicro(t)>LIMIT) late++;         /* everything is always drawn, also when it takes long */
-        next=GfxNext(); if(next) { if(set.fps) PutSign(&fpsSign,next,0); PutSign(&kmhSign,next,CITY_WIDTH-KMH_W); }
+        next=GfxNext(); if(next) { if(set.fps) PutSign(&fpsSign,next,0); PutSign(&kmhSign,next,CITY_WIDTH-KMH_W); if(titleMenu) StickerAt(next,MENU_CHART,CITY_WIDTH-13,CITY_HEIGHT-13); }
         Spent(T_SIGN); GfxFlip(); Spent(T_FLIP); frames++; all++;
         if(mqFailed) { e->eType=nilEvent; StrCopy(status,"GPU stopped responding."); break; }
     }

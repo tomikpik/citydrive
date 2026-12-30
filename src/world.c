@@ -11,11 +11,14 @@
 /* Of the ground of a block, by kind, and its house by wall: front, side, roof. No tables in functions, see front.h. */
 static const CityU8 soil[9]={PAVE,STONE2,STONE2,GRASS,STONE2,LEAF,GRASS,STONE,GLASS};
 static const CityU8 coat[WALLS][3]={ {BRICK,BRICK2,HAZE},{STONE,STONE2,LIGHT},{GLASS,GLASS2,STONE},{LIGHT,STONE,STONE},{PAVE,STONE2,STONE},{HAZE,BRICK,STONE},{MIX_SAGE,LEAF,LIGHT},{GLASS2,DARK,SKY},{SKY,GLASS2,HAZE} };
+static const CityU8 lacquer[8]={RED,PAVE,LIGHT,GLASS,LEAF,HAZE,BRICK,STONE};      /* a car far away, by its paint */
 static const CityI16 zooms[WORLD_ZOOMS]={1330,2350,4150,7000,11000};
 typedef struct { CityI16 k,up,y; } Row;        /* everything at one z: scale, that of heights, row of the sea there */
 #define LEVELS 11
 typedef struct { Row r; CityI16 x[34],at[LEVELS]; } Line;       /* the crossings from west to east; the row of every level of the ground */
 static struct { CityI16 x,z,deep,sine,cosine,nearest; CityU16 close,small; } eye;       /* small: a row far away, drawn simply */
+static const CityU8 *lastTone,*lastBlock;      /* of the nearest row that was drawn */
+static CityI16 lift;              /* in the flight: the camera flies so much higher, over the hill of the player */
 static CityU8 tone[1024];         /* of every block; 255: open sea */
 static void Place(Row *r, CityI16 dz) FRONT;
 #define Across(r,dx) ((CityI16)(CITY_WIDTH/2+HIGH(MUL((r)->k,dx)*2)))
@@ -32,6 +35,10 @@ static void Tower(const Row *front, const Row *back, CityI16 dx, CityI16 half, C
 static void House(const CityU8 *b, CityI16 dx, CityI16 ground, const Row *row) FRONT;
 static void Trees(CityI16 dx, CityI16 ground, CityU16 number, CityU16 color, const Row *row) FRONT;
 static CityI16 Toward(CityI16 v, CityI16 to, CityU16 ticks) FRONT;
+static void Heaven(CityI16 row) FRONT;
+static void Floor(const Line *near, CityI16 n, CityI16 row, CityI16 ground) FRONT;
+static void Rider(const Car *c) FRONT;
+static CityI16 Doubled(CityI16 v, CityU16 n) FRONT;
 /* The names on the map: column, row. */
 static const CityU8 place[6][2]={ {8,18},{7,27},{8,5},{24,17},{17,20},{17,14} };
 #define LEVEL(c,r) ((CityI16)(BLOCK_AT(c,r)[1]&15))
@@ -49,7 +56,7 @@ static void Place(Row *r, CityI16 dz)
 {
     CityI16 far; if(dz<eye.nearest) dz=eye.nearest;
     r->k=DIV(FOCAL*32768L,(CityI16)(eye.deep+(CityI16)(MUL(dz,eye.sine)>>8))); r->up=(CityI16)(MUL(r->k,eye.sine)>>8);
-    far=(CityI16)(MUL(dz,eye.cosine)>>6); r->y=(CityI16)(CITY_HEIGHT/2-(CityI16)(MUL(r->k,far)>>17));
+    far=(CityI16)(MUL(dz,eye.cosine)>>6); r->y=(CityI16)(CITY_HEIGHT/2-(CityI16)(MUL(r->k,far)>>17)+HIGH(MUL(r->up,lift)*2));
 }
 static void Levels(Line *l, CityI16 dz)
 {
@@ -164,10 +171,35 @@ static void Soil(const CityU8 *b, const CityU8 *t, CityI16 dx, CityI16 n, const 
     if(eye.small) { y0=(CityI16)((y0+y3)>>1); y1=(CityI16)((y1+y2+1)>>1); } else if(y0!=y3 || y1!=y2) { Quad(Across(&a->r,l),y0,Across(&d->r,l),y1,Across(&d->r,q),y2,Across(&a->r,q),y3,*t); return; }
     Flat(Across(&a->r,l),Across(&a->r,q),y0,Across(&d->r,l),Across(&d->r,q),y1,*t);
 }
+/* What the flight between street and map needs: the sky, the ground close to the camera, the car. */
+static void Heaven(CityI16 row)
+{
+    HORIZON=row; SkyStripes((CityU16)((LEVEL_HORIZON-row)>>3)); Color(MIX_SEA); Area(0,row,CITY_WIDTH,CITY_HEIGHT);
+}
+/* NEAREST lies above the lower edge of the picture: what is straight goes on, away from its point on the horizon. */
+static void Floor(const Line *near, CityI16 n, CityI16 row, CityI16 ground)
+{
+    CityI16 y=near->at[ground],c,x0,x1,half=(CityI16)(HIGH(MUL(near->r.k,BLOCK/2-LOT)*2)); const CityU8 *t=lastTone,*b=lastBlock; if(y>=CITY_HEIGHT || y<=row+4) return;
+#define ON(x) ((CityI16)(CITY_WIDTH/2+DIV(MUL((x)-CITY_WIDTH/2,CITY_HEIGHT-row),(CityI16)(y-row))))
+    Color(MIX_SEA); Area(0,y,CITY_WIDTH,CITY_HEIGHT);
+    for(c=0;c<n;c++,t++) if(*t!=255) { x0=near->x[c]; x1=near->x[c+1]; Quad(x0,y,ON(x0),CITY_HEIGHT,ON(x1),CITY_HEIGHT,x1,y,*t); }
+    for(c=0,b-=2;c<=n;c++,b+=2) if(b[0]&BLOCK_EAST) { x0=(CityI16)(near->x[c]-half); x1=(CityI16)(near->x[c]+half); Quad(x0,y,ON(x0),CITY_HEIGHT,ON(x1),CITY_HEIGHT,x1,y,ROAD); }
+}
+static const Car *rider;          /* during the flight: who is seen in the street */
+static void Rider(const Car *c)
+{
+    Row r; CityI16 dz=(CityI16)((CityI16)(c->z>>8)-eye.z),x,y,half,high; CityU16 color=lacquer[c->paint&7]; if(dz<eye.nearest) return;
+    Place(&r,dz); x=Across(&r,(CityI16)((CityI16)(c->x>>8)-eye.x)); y=Above(&r,(CityI16)((CityHeight(c->x,c->z)*(RISE_OF/3))>>3));
+    half=(CityI16)(HIGH(MUL(r.k,c->foot ? 2 : 5)*2)); high=(CityI16)(HIGH(MUL(r.up,c->foot ? 10 : 8)*2)); if(half<1) half=1;
+    if(high<2) high=2;
+    Color(DARK); Rect((CityI16)(x-half-1),(CityI16)(y-1),(CityI16)(x+half+1),(CityI16)(y+1)); Color(color); Rect((CityI16)(x-half),(CityI16)(y-high),(CityI16)(x+half),y);
+    if(high>4 && !c->foot) { Color(DARK); Rect((CityI16)(x-half+1),(CityI16)(y-high+1),(CityI16)(x+half-1),(CityI16)(y-high+1+(high>>2))); }
+}
 void WorldDraw(const World *w, const CityU8 *palette)
 {
     static Line line[4]; static Row house[4]; CityI16 r,c,from,to,half,z,i,n,dx; const CityU8 *b,*b0; const CityU8 *t,*t0; Line *far=&line[0],*near=&line[3];
-    StreetBegin(palette); Aim(w); Color(MIX_SEA); Area(0,0,CITY_WIDTH,CITY_HEIGHT);
+    CityI16 sky=0,count=0,ground=-1; StreetBegin(palette); Aim(w); if(eye.sine>8) sky=(CityI16)(CITY_HEIGHT/2-DIV(MUL(FOCAL,eye.cosine),eye.sine));
+    if(rider && sky>0) Heaven(sky); else { Color(MIX_SEA); Area(0,0,CITY_WIDTH,CITY_HEIGHT); }
     for(r=31;r>0;r--) {
         z=(CityI16)(r*BLOCK-eye.z); if(z+BLOCK/2<=eye.nearest) break;
         Place(&near->r,(CityI16)(z-BLOCK/2)); if(near->r.y<=0) continue;
@@ -182,7 +214,7 @@ void WorldDraw(const World *w, const CityU8 *palette)
             for(i=0,b=b0;i<n && !(b[0]&(BLOCK_NORTH|BLOCK_EAST));i++) b+=2;
             if(i==n) continue;
         }
-        Levels(near,(CityI16)(z-BLOCK/2)); Crossings(far,from,to); Crossings(near,from,to); Levels(&line[1],(CityI16)(z+LOT)); Levels(&line[2],(CityI16)(z-LOT));
+        count=n; lastTone=t0; lastBlock=b0; ground=LEVEL(eye.x>>7,(eye.z>>7)); Levels(near,(CityI16)(z-BLOCK/2)); Crossings(far,from,to); Crossings(near,from,to); Levels(&line[1],(CityI16)(z+LOT)); Levels(&line[2],(CityI16)(z-LOT));
         half=(CityI16)(HIGH(MUL(near->r.k,WIDE)*2)); eye.small=(CityU16)(half<4);
         /* Shallow water, then the streets: all of the land in the colour of the road. */
         for(c=0;c<n;) {
@@ -222,6 +254,7 @@ void WorldDraw(const World *w, const CityU8 *palette)
             if(kind<PARK) House(b,dx,level,house); else Trees(dx,level,(CityU16)(BlockNumber(b)+k*7),(CityU16)(kind==PARK ? GRASS : LEAF),house);
         }
     }
+    if(rider) { if(ground>=0) Floor(near,count,sky,ground); Rider(rider); }
     mqFree=trap.room; if(trap.failed) mqFailed=1;
 }
 static CityI16 Toward(CityI16 v, CityI16 to, CityU16 ticks)
@@ -281,4 +314,37 @@ void WorldPaint(CityU8 *page, const World *w, const Car *c, CityU16 pressed)
     if((w->clock&63)<44 && WorldPoint(w,x,z,(CityI16)((CityHeight(c->x,c->z)*(RISE_OF/3))>>3),&sx,&sy)) StickerAt(page,(CityU16)(MENU_POINTER+(((c->heading>>8)+64)>>7&7)),sx,sy);
     Sticker(page,MENU_BACK,0,pressed==WORLD_BACK); Sticker(page,MENU_LESS,0,pressed==WORLD_LESS); Sticker(page,MENU_MORE,0,pressed==WORLD_MORE);
     Sticker(page,(CityU16)(MENU_LEAN+(w->steep!=0)),0,pressed==WORLD_LEAN);
+}
+
+/* ---- the flight ---- From behind the player into the air and to the map, or back. The town of the street is seen from an eye at
+ * 17 units, that of the map from anywhere but never turned. So the camera first goes round the player till it looks north and
+ * back, and where both show the same street in the same size the map takes over. */
+#define TURNING 60                /* ticks in the street */
+#define LEAST 208                 /* units from the player where the map begins */
+#define BEHIND ((CityI16)(LEAST*125L/FOCAL*16))        /* as large in the street, 1/16 units */
+#define FLAT 240                  /* the tilt there */
+static CityI16 Doubled(CityI16 v, CityU16 n)            /* v * 2 to the power of n/256 */
+{
+    CityU16 f=(CityU16)(n&255); CityI32 r=(CityI32)v*256+MUL(v,(CityI16)((f*(CityU16)(168+((f*88U)>>8)))>>8)); for(n>>=8;n;n--) r+=r; return (CityI16)(r>>8);
+}
+void FlightDraw(Car *c, const World *map, CityU16 t, const CityU8 *palette)
+{
+    static World w; CityI16 deep,s,a,b; CityU16 n=0; CityI32 v;
+    if(t<TURNING) {
+        CityI32 view=c->view,d=-view&0x3FFFFL; CityI16 back=c->back; if(d>=0x20000L) d-=0x40000L;
+        s=(CityI16)(t*256U/TURNING); a=(CityI16)(MUL(s,s)>>8); b=(CityI16)(MUL(a,(CityI16)(768-2*s))>>8);      /* back: ever faster; round: at rest at both ends */
+        c->view=(view+(d>>8)*b)&0x3FFFFL; c->back=(CityI16)(back+(MUL(BEHIND-back,a)>>8)); StreetDraw(c,1,palette); c->view=view; c->back=back; return;
+    }
+    t=(CityU16)(t-TURNING); if(t>FLIGHT-TURNING) t=FLIGHT-TURNING;
+    s=(CityI16)(t*256L/(FLIGHT-TURNING)); s=(CityI16)(MUL(s,(CityI16)(512-s))>>8);       /* ever slower */
+    if(s>=256) { WorldDraw(map,palette); return; }
+    deep=DIV(FOCAL*32768L,map->scale); v=DIV(deep*128L,LEAST)*2L; while(v>=512) { v>>=1; n+=256; }          /* how often twice as far */
+    v-=256; n=(CityU16)(n+((v*(CityI16)(344-((v*88)>>8)))>>8));
+    deep=Doubled(LEAST,(CityU16)(((CityU32)n*(CityU16)s)>>8)); w.scale=DIV(FOCAL*32768L,deep); w.tilt=(CityI16)(FLAT+(MUL(map->tilt-FLAT,s)>>8));
+    a=(CityI16)(MUL(s,s)>>8); w.x=c->x+((map->x-c->x)>>8)*a; w.z=c->z+((map->z-c->z)>>8)*a;
+    lift=(CityI16)(MUL((CityI16)((CityHeight(c->x,c->z)*(RISE_OF/3))>>3),(CityI16)(256-s))>>8); rider=c; WorldDraw(&w,palette); rider=0; lift=0;
+}
+void WorldOver(World *w, const Car *c)
+{
+    w->x=w->toX=c->x; w->z=w->toZ=c->z; w->zoom=w->steep=1; w->tilt=WORLD_TILT; w->scale=zooms[1]; WorldMove(w,0,0,0);
 }

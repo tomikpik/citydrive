@@ -25,4 +25,9 @@ void WorldDrag(World *w, CityI16 dx, CityI16 dy) FRONT;            /* the pen ha
 void WorldMove(World *w, CityU16 keys, CityI16 lean, CityU16 ticks) FRONT;
 /* Pixel of a place in units; up: units above the sea. 0: behind the camera. */
 CityU16 WorldPoint(const World *w, CityI16 x, CityI16 z, CityI16 up, CityI16 *sx, CityI16 *sy) FRONT;
+/* A picture of the flight: t from 0, behind the player, to FLIGHT ticks, where the map is seen as in *map. */
+#define FLIGHT 200
+/* The map as it is first seen from the street: over the player. */
+void WorldOver(World *w, const Car *c) FRONT;
+void FlightDraw(Car *c, const World *map, CityU16 t, const CityU8 *palette) FRONT;
 #endif

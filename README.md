@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/media/citydrive.gif" width="720" alt="CityDrive running on a Palm m130: the menu, a drive over a bridge at sunset, the beach, downtown, the 3D map and the town at night">
+  <img src="docs/media/citydrive.gif" width="720" alt="CityDrive running on a Palm m130: the menu, a walk on the beach, a drive over a bridge at sunset, a flight from downtown up to the 3D map and back, and the town at night">
 </p>
 
 <h1 align="center">CityDrive</h1>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/tomikpik/citydrive/raw/main/packages/CityDrive-2.6.prc"><b>Download 2.6</b></a> ·
+  <a href="https://github.com/tomikpik/citydrive/raw/main/packages/CityDrive-2.7.prc"><b>Download 2.7</b></a> ·
   <a href="docs/media/citydrive.mp4">Trailer with music</a> ·
   <a href="docs/HOW-IT-WORKS.md">How it works</a> ·
   <a href="#how-to-build">Build</a> ·
@@ -26,7 +26,7 @@ There are no missions. Pick a car, choose golden hour or neon night, and drive. 
 
 <p align="center">
   <img src="docs/media/menu.png" width="200" alt="The menu with a red car on the beach">
-  <img src="docs/media/golden.png" width="200" alt="Driving along the beach at sunset">
+  <img src="docs/media/golden.png" width="200" alt="A walk on the beach at sunset">
   <img src="docs/media/night.png" width="200" alt="Headlights on an Art Deco hotel at night">
   <img src="docs/media/map.png" width="200" alt="The map of the town, tilted into 3D">
 </p>
@@ -37,7 +37,7 @@ There are no missions. Pick a car, choose golden hour or neon night, and drive. 
 - **Bumps with weight:** cars push each other aside, and a lorry pushes harder
 - **Two moods:** a low sun with long shadows, or night with headlights, street lamps and neon
 - **Synthwave soundtrack,** composed and synthesized for this game
-- **A map** that you can drag, zoom and tilt into 3D
+- **A map in 3D:** one tap, and the camera rises from behind your car over the roofs until you see the whole town. Drag, zoom and tilt it, then dive back down to the street
 
 ## What makes it interesting?
 
@@ -73,7 +73,8 @@ The m130 was made for calendars and phone numbers. Its processor needs dozens of
 | Phone, or scroll down | brake, then reverse |
 | The two buttons on the right | steer left, right |
 | Scroll up | get out, or get into the nearest car |
-| Tap on the display | back to the menu |
+| Tap on the small map in the corner | fly up to the map of the town; the arrow there takes you down again |
+| Tap anywhere else | back to the menu |
 
 Tap the version number in the menu for hidden options such as the frame counter.
 
@@ -84,7 +85,7 @@ You need **Docker**, **make** and **git**. The old Palm OS compiler (GCC 2.95), 
 ```sh
 git clone https://github.com/tomikpik/citydrive.git
 cd citydrive
-make image    # once: builds the toolchain, needs the network and some patience
+make image    # once: builds the toolchain, about 35 minutes on a Mac with Apple silicon
 make app      # compiles the game, works offline
 ```
 
@@ -122,10 +123,10 @@ Everything in `res/` is generated, and the results are part of the repository. Y
 
 You need a **Palm m130**. The game talks directly to its display chip, so it does not run on other models. Emulators have not been tried.
 
-Download **[CityDrive-2.6.prc](https://github.com/tomikpik/citydrive/raw/main/packages/CityDrive-2.6.prc)** (1.4 MB) from [`packages/`](packages), or build it yourself. Install it with any HotSync tool. With [pilot-link](https://github.com/jichu4n/pilot-link), start this and press the HotSync button:
+Download **[CityDrive-2.7.prc](https://github.com/tomikpik/citydrive/raw/main/packages/CityDrive-2.7.prc)** (1.4 MB) from [`packages/`](packages), or build it yourself. Install it with any HotSync tool. With [pilot-link](https://github.com/jichu4n/pilot-link), start this and press the HotSync button:
 
 ```sh
-pilot-xfer -p usb: -i packages/CityDrive-2.6.prc
+pilot-xfer -p usb: -i packages/CityDrive-2.7.prc
 ```
 
 > [!NOTE]
