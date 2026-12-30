@@ -1,5 +1,6 @@
 build/
 *.prc
+!packages/*.prc
 *.pdb
 *.rom
 __pycache__/

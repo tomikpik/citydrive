@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/tomikpik/citydrive/raw/main/packages/CityDrive-2.6.prc"><b>Download 2.6</b></a> ·
   <a href="docs/media/citydrive.mp4">Trailer with music</a> ·
   <a href="docs/HOW-IT-WORKS.md">How it works</a> ·
   <a href="#how-to-build">Build</a> ·
@@ -121,10 +122,10 @@ Everything in `res/` is generated, and the results are part of the repository. Y
 
 You need a **Palm m130**. The game talks directly to its display chip, so it does not run on other models. Emulators have not been tried.
 
-Install `CityDrive.prc` with any HotSync tool. With [pilot-link](https://github.com/jichu4n/pilot-link), start this and press the HotSync button:
+Download **[CityDrive-2.6.prc](https://github.com/tomikpik/citydrive/raw/main/packages/CityDrive-2.6.prc)** (1.4 MB) from [`packages/`](packages), or build it yourself. Install it with any HotSync tool. With [pilot-link](https://github.com/jichu4n/pilot-link), start this and press the HotSync button:
 
 ```sh
-pilot-xfer -p usb: -i build/citydrive/CityDrive.prc
+pilot-xfer -p usb: -i packages/CityDrive-2.6.prc
 ```
 
 > [!NOTE]
@@ -137,6 +138,7 @@ pilot-xfer -p usb: -i build/citydrive/CityDrive.prc
 
 | Folder | What is there |
 |---|---|
+| `packages/` | the finished game, ready to install |
 | `src/` | the game; `street.c` draws the town, `trap.c` and `fast.c` are the assembly parts |
 | `models/` | programs that make the cars, people, sky, ground, colours and music |
 | `res/` | what those programs made, ready for the Palm |
