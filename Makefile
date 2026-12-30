@@ -7,13 +7,14 @@ DOCKER_RUN = $(DOCKER) run --rm --platform $(PLATFORM) --network none \
 	--mount "type=bind,source=$(CURDIR),target=/work" -w /work
 
 .DEFAULT_GOAL := help
-.PHONY: help image app shell trailer clean
+.PHONY: help image app shell trailer demo clean
 help:
 	@echo "make image      Build the toolchain image (once, needs the network)"
 	@echo "make app        Compile build/citydrive/CityDrive.prc with that image"
 	@echo "make test       Tests on the computer, without Docker or a Palm"
 	@echo "make emu-test   Run the compiled 68000 code in an emulator (after make app)"
 	@echo "make trailer    Make docs/media again (needs ffmpeg, ImageMagick, gifsicle)"
+	@echo "make demo       Make docs/index.html, the game for a browser"
 	@echo "make shell      Open a shell in the toolchain image"
 	@echo "make clean      Remove build/"
 
@@ -25,6 +26,11 @@ shell:
 	$(DOCKER_RUN) -it $(IMAGE) /bin/bash
 trailer:
 	./trailer/make.sh
+# Clang for WebAssembly in a small image of its own, built at the first use (needs the network then).
+WEB_IMAGE ?= citydrive-web
+demo:
+	@$(DOCKER) image inspect $(WEB_IMAGE) >/dev/null 2>&1 || $(DOCKER) build -t $(WEB_IMAGE) web
+	WEB_IMAGE=$(WEB_IMAGE) python3 web/build.py docs/index.html
 clean:
 	rm -rf build
 
@@ -33,11 +39,11 @@ SRC := $(addprefix src/,car.c crash.c town.c street.c ground.c paint.c auto.c ne
 HOST_CC ?= cc
 HOST_CFLAGS ?= -std=c89 -O2 -Wall -Wextra -Werror -pedantic
 # The parts do not depend on each other and run at the same time.
-PARTS := test-drive test-main test-world test-scripts
+PARTS := test-drive test-main test-world test-demo test-scripts
 .PHONY: test $(PARTS)
 test:
 	@mkdir -p build/host
-	@$(MAKE) -j 4 $(PARTS)
+	@$(MAKE) -j 5 $(PARTS)
 test-drive:
 	$(HOST_CC) $(HOST_CFLAGS) -Isrc -Itests $(SRC) tests/test_city_drive.c -o build/host/test_city_drive
 	./build/host/test_city_drive & a=$$!; CITY_FEW=1 ./build/host/test_city_drive & b=$$!; wait $$a && wait $$b
@@ -47,6 +53,9 @@ test-main:
 test-world:
 	$(HOST_CC) $(HOST_CFLAGS) -Isrc -Itests $(SRC) src/title.c src/world.c tests/test_world.c -o build/host/test_world
 	./build/host/test_world
+test-demo:
+	$(HOST_CC) -std=c99 -O2 -Wall -Wextra -Wno-unused-function -Isrc -Itests $(SRC) src/title.c src/world.c tests/test_demo.c -o build/host/test_demo
+	./build/host/test_demo
 test-scripts:
 	python3 -m unittest discover -s scripts
 

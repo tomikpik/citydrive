@@ -10,7 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/tomikpik/citydrive/raw/main/packages/CityDrive-2.7.1.prc"><b>Download 2.7.1</b></a> ·
+  <a href="https://tomikpik.github.io/citydrive/"><b>▶ Play it in your browser</b></a> ·
+  <a href="https://github.com/tomikpik/citydrive/raw/main/packages/CityDrive-2.7.1.prc">Download for the Palm</a> ·
   <a href="docs/media/citydrive.mp4">Trailer with music</a> ·
   <a href="docs/HOW-IT-WORKS.md">How it works</a> ·
   <a href="#how-to-build">Build</a> ·
@@ -23,6 +24,8 @@
 CityDrive is a small driving game for the Palm m130, a handheld with a 68000-family processor and a passive colour display. You cruise through a town in the style of 1980s Miami: two islands joined by bridges, a beach, hills, downtown towers, a port and Art Deco hotels with neon signs.
 
 There are no missions. Pick a car, choose golden hour or neon night, and drive. If you see a better car, get out and take it.
+
+**No Palm at hand? [Drive in your browser.](https://tomikpik.github.io/citydrive/)** It is the same C code, compiled to WebAssembly, on a computer or a phone.
 
 <p align="center">
   <img src="docs/media/menu.png" width="200" alt="The menu with a red car on the beach">
@@ -67,16 +70,16 @@ The m130 was made for calendars and phone numbers. Its processor needs dozens of
 
 ## Controls
 
-| Button | While driving |
-|---|---|
-| Date Book | accelerate |
-| Phone, or scroll down | brake, then reverse |
-| The two buttons on the right | steer left, right |
-| Scroll up | get out, or get into the nearest car |
-| Tap on the small map in the corner | fly up to the map of the town; the arrow there takes you down again |
-| Tap anywhere else | back to the menu |
+| On the Palm | In the browser | While driving |
+|---|---|---|
+| Date Book | ↑ | accelerate |
+| Phone, or scroll down | ↓ | brake, then reverse |
+| The two buttons on the right | ← → | steer left, right |
+| Scroll up | Enter | get out, or get into the nearest car |
+| Tap on the small map in the corner | M | fly up to the map of the town, and down again (on the Palm with the arrow there) |
+| Tap anywhere else | Esc | back to the menu |
 
-Tap the version number in the menu for hidden options such as the frame counter.
+On the Palm, tap the version number in the menu for hidden options such as the frame counter.
 
 ## How to build
 
@@ -101,6 +104,14 @@ make emu-test   # the compiled 68000 code in an emulator, after make app (pip in
 ```
 
 If `machine68k` lives in a virtual environment, name its Python: `make emu-test EMU_PYTHON=path/to/bin/python`.
+
+### The browser version
+
+```sh
+make demo       # makes docs/index.html, one file with everything in it
+```
+
+It uses a second, small Docker image with Clang, built at the first use. The page also works opened straight from the disk.
 
 ### Change the data
 
@@ -145,6 +156,7 @@ pilot-xfer -p usb: -i packages/CityDrive-2.7.1.prc
 | `res/` | what those programs made, ready for the Palm |
 | `tests/` | tests, the model of the chip, the map generator, reports of real drives |
 | `trailer/` | the autopilot and the film above |
+| `web/` | the browser version: its main program, the page and the build script |
 | `docs/` | [how it works](docs/HOW-IT-WORKS.md), [history](docs/HISTORY.md) and [working notes](docs/notes) |
 
 The pictures on this page were drawn on a computer by the game's own code, not filmed from the display. Making the menu graphics again (`models/menu.py`) needs macOS.

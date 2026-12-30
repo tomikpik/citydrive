@@ -179,6 +179,8 @@ The prediction is good. For recorded night drives, both the emulator and the sto
 
 Most tests need no Palm either. A [small model of the graphics chip](../tests/mq_model.h) lets the whole game run on a computer: thousands of pictures of random drives must look the same with and without hiding, and the compiled code must draw what the C code draws.
 
+The [browser version](https://tomikpik.github.io/citydrive/) stands on the same model. The game's C code is compiled to WebAssembly as it is; only the main program is different ([`web/demo.c`](../web/demo.c)). A computer display is fast, so the page shows every pixel in its final colour and leaves the overdrive out.
+
 ## Why not simply…
 
 | The obvious idea | Why the game does without it |
