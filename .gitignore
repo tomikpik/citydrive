@@ -1,0 +1,6 @@
+build/
+*.prc
+*.pdb
+*.rom
+__pycache__/
+.DS_Store

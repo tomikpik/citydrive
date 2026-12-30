@@ -1,0 +1,3 @@
+/* The second part of the program, see src/front.h; read by m68k-palmos-multigen. */
+application { "CityDrive" M1Cv }
+multiple code { "front" }

@@ -1,0 +1,81 @@
+#include "ids.h"
+FORM ID MainForm AT (0 0 160 160) NOFRAME
+BEGIN
+    TITLE "CityDrive v2.6: options"
+    CHECKBOX "Pictures per second" ID FpsBox AT (1 80 100 12)
+    CHECKBOX "Camera moves" ID CameraBox AT (1 92 76 12)
+    CHECKBOX "Soft shades" ID SoftBox AT (80 92 70 12)
+    CHECKBOX "Measure, write a log" ID LogBox AT (1 104 110 12)
+    CHECKBOX "32 colours" ID ManyBox AT (1 116 76 12)
+    CHECKBOX "Synthesizer" ID SynthBox AT (80 116 78 12)
+    BUTTON "Play" ID DriveButton AT (1 146 46 13)
+    BUTTON "Back to start" ID StartButton AT (52 146 66 13)
+END
+/* Bump together with the TITLE above and VERSION in main.c, DB_VERSION in app.mk,
+ * VERSION in models/menu.py. */
+VERSION ID 1 "2.6"
+APPLICATIONICONNAME ID 1000 "CityDrive"
+/* Made by icon.py: black and white, then 256 colours. */
+ICONFAMILY "icon1.bmp" "" "" "icon8.bmp" TRANSPARENT 255 0 255
+SMALLICONFAMILY "small1.bmp" "" "" "small8.bmp" TRANSPARENT 255 0 255
+/* The map, made by tests/make_map.py. */
+DATA "town" ID 1000 "town.bin"
+/* Pictures of the cars, made by models/cars.py. */
+DATA "cars" ID 1000 "cars0.bin"
+DATA "cars" ID 1001 "cars1.bin"
+DATA "cars" ID 1002 "cars2.bin"
+DATA "cars" ID 1003 "cars3.bin"
+DATA "cars" ID 1004 "cars4.bin"
+DATA "cars" ID 1005 "cars5.bin"
+DATA "cars" ID 1006 "cars6.bin"
+DATA "cars" ID 1010 "cars10.bin"
+DATA "cars" ID 1011 "cars11.bin"
+DATA "cars" ID 1012 "cars12.bin"
+DATA "cars" ID 1013 "cars13.bin"
+DATA "cars" ID 1014 "cars14.bin"
+DATA "cars" ID 1015 "cars15.bin"
+DATA "cars" ID 1016 "cars16.bin"
+/* The logo, big cars and buttons of the menu, made by models/menu.py. */
+DATA "menu" ID 1000 "menu.bin"
+DATA "menu" ID 1001 "menu32.bin"
+/* The music: for one voice (models/song.py); order of the bars, effects and the bars as samples (models/synth.py). */
+DATA "song" ID 1000 "song.bin"
+DATA "song" ID 1001 "order.bin"
+DATA "song" ID 1002 "effects.bin"
+DATA "wave" ID 1000 "wave0.bin"
+DATA "wave" ID 1001 "wave1.bin"
+DATA "wave" ID 1002 "wave2.bin"
+DATA "wave" ID 1003 "wave3.bin"
+DATA "wave" ID 1004 "wave4.bin"
+DATA "wave" ID 1005 "wave5.bin"
+DATA "wave" ID 1006 "wave6.bin"
+DATA "wave" ID 1007 "wave7.bin"
+DATA "wave" ID 1008 "wave8.bin"
+DATA "wave" ID 1009 "wave9.bin"
+DATA "wave" ID 1010 "wave10.bin"
+DATA "wave" ID 1011 "wave11.bin"
+DATA "wave" ID 1012 "wave12.bin"
+DATA "wave" ID 1013 "wave13.bin"
+DATA "wave" ID 1014 "wave14.bin"
+DATA "wave" ID 1015 "wave15.bin"
+DATA "wave" ID 1016 "wave16.bin"
+DATA "wave" ID 1017 "wave17.bin"
+DATA "wave" ID 1018 "wave18.bin"
+DATA "wave" ID 1019 "wave19.bin"
+DATA "wave" ID 1020 "wave20.bin"
+DATA "wave" ID 1021 "wave21.bin"
+DATA "wave" ID 1022 "wave22.bin"
+DATA "wave" ID 1023 "wave23.bin"
+/* People, sunshades, crowns of trees, made by models/people.py. */
+DATA "folk" ID 1000 "folk0.bin"
+DATA "folk" ID 1001 "folk1.bin"
+DATA "folk" ID 1002 "folk2.bin"
+DATA "folk" ID 1003 "folk3.bin"
+DATA "folk" ID 1004 "folk4.bin"
+DATA "folk" ID 1005 "folk5.bin"
+DATA "folk" ID 1006 "player.bin"
+DATA "folk" ID 1007 "shade.bin"
+DATA "folk" ID 1008 "lying.bin"
+DATA "folk" ID 1009 "crowns.bin"
+/* The surface of the ground, made by models/ground.py. */
+DATA "folk" ID 1010 "ground.bin"

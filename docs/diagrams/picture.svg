@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 644" role="img" aria-labelledby="t d"><title id="t">One picture, from the buttons to the display</title><desc id="d">The processor moves the town, finds what is visible, cuts polygons into rectangles and prepares sprites. The graphics chip fills, copies, adds light with OR, joins the picture with an older one and flips pages. The palette turns bytes into colours.</desc><defs><marker id="aa9a2c8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a9a2c8"/></marker><marker id="affb074" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb074"/></marker><marker id="a62c4cf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#62c4cf"/></marker><marker id="aff4f86" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff4f86"/></marker><marker id="a8b7be0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b7be0"/></marker></defs><rect width="960" height="644" rx="14" fill="#17132b"/><text x="32" y="44" font-size="22" fill="#ffecc9" text-anchor="start" font-weight="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">One picture, from the buttons to the display</text>
+<rect x="24" y="68" width="912" height="116" rx="10" fill="#ffb074" fill-opacity="0.07"/>
+<rect x="24" y="68" width="5" height="116" rx="2.5" fill="#ffb074"/>
+<text x="44" y="94" font-size="15" fill="#ffb074" text-anchor="start" font-weight="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Processor</text>
+<text x="44" y="114" font-size="12.5" fill="#a9a2c8" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">68000, 66 MHz</text>
+<rect x="24" y="222" width="912" height="116" rx="10" fill="#62c4cf" fill-opacity="0.07"/>
+<rect x="24" y="222" width="5" height="116" rx="2.5" fill="#62c4cf"/>
+<text x="44" y="248" font-size="15" fill="#62c4cf" text-anchor="start" font-weight="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Graphics chip</text>
+<text x="44" y="268" font-size="12.5" fill="#a9a2c8" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">MQ1100</text>
+<rect x="24" y="376" width="912" height="116" rx="10" fill="#ff4f86" fill-opacity="0.07"/>
+<rect x="24" y="376" width="5" height="116" rx="2.5" fill="#ff4f86"/>
+<text x="44" y="402" font-size="15" fill="#ff4f86" text-anchor="start" font-weight="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Display</text>
+<text x="44" y="422" font-size="12.5" fill="#a9a2c8" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">passive, slow</text>
+<rect x="176" y="88" width="172" height="76" rx="8" fill="#211b3d" stroke="#ffb074" stroke-width="1.5"/>
+<text x="262" y="114" font-size="15" fill="#ffecc9" text-anchor="middle" font-weight="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Move the town</text>
+<text x="262" y="134" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">driving, traffic,</text>
+<text x="262" y="151" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">people, collisions</text>
+<rect x="366" y="88" width="172" height="76" rx="8" fill="#211b3d" stroke="#ffb074" stroke-width="1.5"/>
+<text x="452" y="114" font-size="15" fill="#ffecc9" text-anchor="middle" font-weight="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">What is visible?</text>
+<text x="452" y="134" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">near to far, in</text>
+<text x="452" y="151" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">20 screen columns</text>
+<rect x="556" y="88" width="172" height="76" rx="8" fill="#211b3d" stroke="#ffb074" stroke-width="1.5"/>
+<text x="642" y="114" font-size="15" fill="#ffecc9" text-anchor="middle" font-weight="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Cut polygons</text>
+<text x="642" y="134" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">into about 700</text>
+<text x="642" y="151" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">rectangles</text>
+<rect x="746" y="88" width="172" height="76" rx="8" fill="#211b3d" stroke="#ffb074" stroke-width="1.5"/>
+<text x="832" y="114" font-size="15" fill="#ffecc9" text-anchor="middle" font-weight="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Prepare sprites</text>
+<text x="832" y="134" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">paint and scale those</text>
+<text x="832" y="151" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">not in memory yet</text>
+<polyline points="349,126 363,126" fill="none" stroke="#ffb074" stroke-width="2" marker-end="url(#affb074)"/>
+<polyline points="539,126 553,126" fill="none" stroke="#ffb074" stroke-width="2" marker-end="url(#affb074)"/>
+<polyline points="729,126 743,126" fill="none" stroke="#ffb074" stroke-width="2" marker-end="url(#affb074)"/>
+<rect x="176" y="242" width="134" height="76" rx="8" fill="#211b3d" stroke="#62c4cf" stroke-width="1.5"/>
+<text x="243" y="268" font-size="15" fill="#ffecc9" text-anchor="middle" font-weight="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Fill</text>
+<text x="243" y="288" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">sky, streets,</text>
+<text x="243" y="305" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">houses</text>
+<rect x="328" y="242" width="134" height="76" rx="8" fill="#211b3d" stroke="#62c4cf" stroke-width="1.5"/>
+<text x="395" y="268" font-size="15" fill="#ffecc9" text-anchor="middle" font-weight="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Copy</text>
+<text x="395" y="288" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">cars, people, trees,</text>
+<text x="395" y="305" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">grain of the ground</text>
+<rect x="480" y="242" width="134" height="76" rx="8" fill="#211b3d" stroke="#62c4cf" stroke-width="1.5"/>
+<text x="547" y="268" font-size="15" fill="#ffecc9" text-anchor="middle" font-weight="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">OR</text>
+<text x="547" y="288" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">shadows by day,</text>
+<text x="547" y="305" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">headlights at night</text>
+<rect x="632" y="242" width="134" height="76" rx="8" fill="#211b3d" stroke="#62c4cf" stroke-width="1.5"/>
+<text x="699" y="268" font-size="15" fill="#ffecc9" text-anchor="middle" font-weight="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Join</text>
+<text x="699" y="288" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">add two bits of the</text>
+<text x="699" y="305" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">3rd last picture</text>
+<rect x="784" y="242" width="134" height="76" rx="8" fill="#211b3d" stroke="#62c4cf" stroke-width="1.5"/>
+<text x="851" y="268" font-size="15" fill="#ffecc9" text-anchor="middle" font-weight="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Flip</text>
+<text x="851" y="288" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">show the page,</text>
+<text x="851" y="305" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">draw in the next</text>
+<polyline points="311,280 325,280" fill="none" stroke="#62c4cf" stroke-width="2" marker-end="url(#a62c4cf)"/>
+<polyline points="463,280 477,280" fill="none" stroke="#62c4cf" stroke-width="2" marker-end="url(#a62c4cf)"/>
+<polyline points="615,280 629,280" fill="none" stroke="#62c4cf" stroke-width="2" marker-end="url(#a62c4cf)"/>
+<polyline points="767,280 781,280" fill="none" stroke="#62c4cf" stroke-width="2" marker-end="url(#a62c4cf)"/>
+<polyline points="642,165 642,203 243,203 243,239" fill="none" stroke="#ffb074" stroke-width="2" marker-end="url(#affb074)"/>
+<polyline points="832,165 832,212 395,212 395,239" fill="none" stroke="#ffb074" stroke-width="2" marker-end="url(#affb074)"/>
+<rect x="734" y="396" width="184" height="76" rx="8" fill="#211b3d" stroke="#ff4f86" stroke-width="1.5"/>
+<text x="826" y="422" font-size="15" fill="#ffecc9" text-anchor="middle" font-weight="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Palette</text>
+<text x="826" y="442" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">256 entries turn bytes</text>
+<text x="826" y="459" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">into light and overdrive</text>
+<rect x="366" y="396" width="272" height="76" rx="8" fill="#211b3d" stroke="#ff4f86" stroke-width="1.5"/>
+<text x="502" y="422" font-size="15" fill="#ffecc9" text-anchor="middle" font-weight="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">160 × 160 pixels</text>
+<text x="502" y="442" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">a pixel needs longer to change</text>
+<text x="502" y="459" font-size="12.5" fill="#a9a2c8" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">than a picture lasts</text>
+<polyline points="851,319 851,393" fill="none" stroke="#62c4cf" stroke-width="2" marker-end="url(#a62c4cf)"/>
+<polyline points="733,434 641,434" fill="none" stroke="#ff4f86" stroke-width="2" marker-end="url(#aff4f86)"/>
+<text x="32" y="536" font-size="15" fill="#ffecc9" text-anchor="start" font-weight="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">256 KB of video memory, all of it in use</text>
+<rect x="33.5" y="556" width="84.5" height="44" rx="4" fill="#62c4cf" fill-opacity="0.22" stroke="#62c4cf"/>
+<text x="75.75" y="583" font-size="13" fill="#ffecc9" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">picture</text>
+<rect x="121.0" y="556" width="84.5" height="44" rx="4" fill="#62c4cf" fill-opacity="0.22" stroke="#62c4cf"/>
+<text x="163.25" y="583" font-size="13" fill="#ffecc9" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">picture</text>
+<rect x="208.5" y="556" width="84.5" height="44" rx="4" fill="#62c4cf" fill-opacity="0.22" stroke="#62c4cf"/>
+<text x="250.75" y="583" font-size="13" fill="#ffecc9" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">picture</text>
+<rect x="296.0" y="556" width="84.5" height="44" rx="4" fill="#62c4cf" fill-opacity="0.22" stroke="#62c4cf"/>
+<text x="338.25" y="583" font-size="13" fill="#ffecc9" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">picture</text>
+<rect x="383.5" y="556" width="84.5" height="44" rx="4" fill="#62c4cf" fill-opacity="0.22" stroke="#62c4cf"/>
+<text x="425.75" y="583" font-size="13" fill="#ffecc9" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">picture</text>
+<rect x="471.0" y="556" width="84.5" height="44" rx="4" fill="#62c4cf" fill-opacity="0.22" stroke="#62c4cf"/>
+<text x="513.25" y="583" font-size="13" fill="#ffecc9" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">picture</text>
+<rect x="558.5" y="556" width="172.0" height="44" rx="4" fill="#8b7be0" fill-opacity="0.22" stroke="#8b7be0"/>
+<text x="644.5" y="583" font-size="13" fill="#ffecc9" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">trees, clouds</text>
+<rect x="733.5" y="556" width="84.5" height="44" rx="4" fill="#ffb074" fill-opacity="0.22" stroke="#ffb074"/>
+<text x="775.75" y="583" font-size="13" fill="#ffecc9" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">ground</text>
+<rect x="821.0" y="556" width="105.5" height="44" rx="4" fill="#ff4f86" fill-opacity="0.22" stroke="#ff4f86"/>
+<text x="873.75" y="583" font-size="13" fill="#ffecc9" text-anchor="middle" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">sprites</text>
+<text x="32" y="622" font-size="12.5" fill="#a9a2c8" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Six pages of 25 KB: one is shown, one is drawn, the others remember what the pixels were. Palm OS gets its own content back at the end.</text></svg>
